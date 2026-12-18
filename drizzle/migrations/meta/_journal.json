@@ -1,0 +1,111 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795541041482,
+      "tag": "0000_lailatna_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795542865922,
+      "tag": "0001_gameplay_engine",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795547362425,
+      "tag": "0002_wallet_economy",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795547463629,
+      "tag": "0003_fix_send_coupon",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795547897038,
+      "tag": "0004_admin_dashboard",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795548054119,
+      "tag": "0005_card_timers",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795593269686,
+      "tag": "0006_bilingual_room_categories",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795768906092,
+      "tag": "0007_store_coin_packs",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795847832622,
+      "tag": "0008_user_avatar_selection",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795847941417,
+      "tag": "0009_avatar_ownership_and_stars",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795970016392,
+      "tag": "0010_coin_avatar_purchases",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796046424885,
+      "tag": "0011_partner_and_admin_gifts",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796375111700,
+      "tag": "0012_users_tg_verified",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796443030248,
+      "tag": "0013_record_telegram_verification_evidence",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796530244010,
+      "tag": "0014_daily_mission_rewards",
+      "breakpoints": true
+    }
+  ]
+}

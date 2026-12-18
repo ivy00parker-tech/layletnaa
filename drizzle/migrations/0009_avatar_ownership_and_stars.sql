@@ -1,0 +1,15 @@
+CREATE TABLE public.avatar_catalog (id text PRIMARY KEY, stars integer NOT NULL CHECK(stars>0));
+GRANT SELECT ON public.avatar_catalog TO anon,authenticated;
+GRANT ALL ON public.avatar_catalog TO service_role;
+ALTER TABLE public.avatar_catalog ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public avatar prices" ON public.avatar_catalog FOR SELECT TO anon,authenticated USING(true);
+INSERT INTO public.avatar_catalog(id,stars) VALUES('stars-1',49),('stars-2',99),('stars-3',149),('stars-4',199),('stars-5',299);
+CREATE TABLE public.avatar_ownership(user_id uuid NOT NULL REFERENCES public.users(id), avatar_id text NOT NULL REFERENCES public.avatar_catalog(id), charge_id text NOT NULL UNIQUE, PRIMARY KEY(user_id,avatar_id));
+GRANT ALL ON public.avatar_ownership TO service_role;
+ALTER TABLE public.avatar_ownership ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.users ADD CONSTRAINT users_avatar_id_v2 CHECK(avatar_id IN ('free-1','free-2','free-3','free-4','free-5','stars-1','stars-2','stars-3','stars-4','stars-5')) NOT VALID;
+ALTER TABLE public.users DROP CONSTRAINT users_avatar_id_valid;
+CREATE OR REPLACE FUNCTION public.lailatna_select_avatar(p_user uuid,p_avatar text) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF p_avatar NOT IN ('free-1','free-2','free-3','free-4','free-5') AND NOT EXISTS(SELECT 1 FROM public.avatar_ownership WHERE user_id=p_user AND avatar_id=p_avatar) THEN RAISE EXCEPTION 'الأفاتار غير مملوك'; END IF; UPDATE public.users SET avatar_id=p_avatar WHERE id=p_user; IF NOT FOUND THEN RAISE EXCEPTION 'الحساب غير موجود'; END IF; END $$;
+CREATE OR REPLACE FUNCTION public.lailatna_credit_avatar(p_user uuid,p_avatar text,p_charge text) RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN PERFORM 1 FROM public.users WHERE id=p_user FOR UPDATE; IF NOT FOUND THEN RETURN false; END IF; INSERT INTO public.avatar_ownership(user_id,avatar_id,charge_id) VALUES(p_user,p_avatar,p_charge) ON CONFLICT DO NOTHING; RETURN FOUND; END $$;
+REVOKE ALL ON FUNCTION public.lailatna_credit_avatar(uuid,text,text) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.lailatna_credit_avatar(uuid,text,text) TO service_role;
